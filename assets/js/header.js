@@ -25,7 +25,7 @@ document.write(`
               </li>
             </ul>
           </div>
-          <a href="contact.html" class="tf-btn d-lg-flex d-none">
+          <a href="https://wa.me/916383475829" target="_blank" class="tf-btn d-lg-flex d-none">
             Start a Project
           </a>
           <a href="#" class="tf-btn open-mb-menu mobile-menu d-lg-none d-flex">

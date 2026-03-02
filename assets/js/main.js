@@ -93,19 +93,37 @@
         let points = [];
         let ripples = [];
 
+        const CURSOR_KEY = "cursorEnabled";
+
+        function updateCursorDisplay() {
+            const cursorEnabled = localStorage.getItem(CURSOR_KEY);
+            if (window.innerWidth <= 1024) {
+                $("#trail").css("display", "none", "important");
+            } else if (cursorEnabled === "false") {
+                $("#trail").css("display", "none", "important");
+                if ($("#cursor").length) $("#cursor").prop("checked", false);
+            } else {
+                $("#trail").css("display", "block", "important");
+                if ($("#cursor").length) $("#cursor").prop("checked", true);
+            }
+        }
+
         window.addEventListener("resize", () => {
             w = window.innerWidth;
             h = window.innerHeight;
             canvas.width = w;
             canvas.height = h;
+            updateCursorDisplay();
         });
 
         window.addEventListener("mousemove", (e) => {
+            if (window.innerWidth <= 1024) return;
             points.push({ x: e.clientX, y: e.clientY });
             if (points.length > 10) points.shift();
         });
 
         window.addEventListener("click", (e) => {
+            if (window.innerWidth <= 1024) return;
             ripples.push({
                 x: e.clientX,
                 y: e.clientY,
@@ -148,26 +166,15 @@
         }
         draw();
 
-        // Explicitly set custom cursor to ON by default, saving state to localStorage
-        const CURSOR_KEY = "cursorEnabled";
-        const cursorEnabled = localStorage.getItem(CURSOR_KEY);
-
-        if (cursorEnabled === "false") {
-            $("#trail").css("display", "none", "important");
-            if ($("#cursor").length) $("#cursor").prop("checked", false);
-        } else {
-            $("#trail").css("display", "block", "important");
-            if ($("#cursor").length) $("#cursor").prop("checked", true);
-        }
+        updateCursorDisplay();
 
         $("#cursor").on("change", function () {
             if ($(this).is(":checked")) {
-                $("#trail").css("display", "block", "important");
                 localStorage.setItem(CURSOR_KEY, "true");
             } else {
-                $("#trail").css("display", "none", "important");
                 localStorage.setItem(CURSOR_KEY, "false");
             }
+            updateCursorDisplay();
         });
         
     };
